@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Exam Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h2>Student Dashboard</h2>
+            <div>
+                <span id="studentName"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+        
+        <div class="cards">
+            <!-- Available Exams Card -->
+            <div class="card">
+                <h3>Available Exams</h3>
+                <table class="card-table">
+                    <thead>
+                        <tr>
+                            <th>Exam Title</th>
+                            <th>Duration</th>
+                            <th>Due Date</th>
+                            <th>Total Marks</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="availableExamsTable"></tbody>
+                </table>
+            </div>
+            
+            <!-- My Results Card -->
+            <div class="card">
+                <h3>My Results</h3>
+                <table class="card-table">
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Marks</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Exam Page -->
+    <div class="exam-container" id="examPage" style="display: none;">
+        <div class="exam-header">
+            <div>
+                <h2 id="examTitle">Exam Title</h2>
+                <p id="examInfo"></p>
+            </div>
+            <div class="timer" id="timer">00:00</div>
+        </div>
+        
+        <div class="question-container" id="questionsContainer"></div>
+        
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Next</button>
+            <button class="nav-btn submit-btn" onclick="submitExam()">Submit Exam</button>
+        </div>
+    </div>
+    
+    <!-- Result Page -->
+    <div class="results-container" id="resultPage" style="display: none;">
+        <div class="result-card">
+            <h2>Exam Result</h2>
+            <h3 id="resultExamTitle"></h3>
+            <div class="grade" id="resultGrade"></div>
+            <div class="percentage" id="resultPercentage"></div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="totalMarks"></div>
+                    <div class="stat-label">Total Marks</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="obtainedMarks"></div>
+                    <div class="stat-label">Obtained</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="correctAnswers"></div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="wrongAnswers"></div>
+                    <div class="stat-label">Wrong</div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="backToDashboard()">Back to Dashboard</button>
+            
+            <button class="btn-primary" onclick="backToDashboard()">Back to Dashboard</button>
+        </div>
+    </div>
+    
+    <script src="student.js"></script>
+</body>
+</html>

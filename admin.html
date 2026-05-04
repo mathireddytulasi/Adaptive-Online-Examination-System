@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Exam Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h2>Admin Dashboard</h2>
+            <div>
+                <span id="adminName"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+        
+        <div class="cards">
+            <!-- Students Card -->
+            <div class="card">
+                <h3>Manage Students</h3>
+                <button class="btn-small" onclick="openModal('studentModal')">+ Add Student</button>
+                <table class="card-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable"></tbody>
+                </table>
+            </div>
+            
+            <!-- Exams Card -->
+            <div class="card">
+                <h3>Manage Exams</h3>
+                <button class="btn-small" onclick="openModal('examModal')">+ Create Exam</button>
+                <table class="card-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Duration</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="examsTable"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Results Card -->
+        <div class="card">
+            <h3>Exam Results</h3>
+            <select id="examFilter" onchange="loadResults()">
+                <option value="">Select Exam</option>
+            </select>
+            <table class="card-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Exam</th>
+                        <th>Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsTable"></tbody>
+            </table>
+        </div>
+        
+        <!-- Performance Chart -->
+        <div class="chart-container">
+            <h3>Performance Overview</h3>
+            <canvas id="performanceChart"></canvas>
+        </div>
+    </div>
+    
+    <!-- Add Student Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Student</h3>
+                <button class="close-btn" onclick="closeModal('studentModal')">&times;</button>
+            </div>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="studentUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="studentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="studentEmail">
+                </div>
+                <button type="submit" class="btn-primary">Add Student</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Create Exam Modal -->
+    <div class="modal" id="examModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Exam</h3>
+                <button class="close-btn" onclick="closeModal('examModal')">&times;</button>
+            </div>
+            <form id="examForm">
+                <div class="form-group">
+                    <label>Exam Title</label>
+                    <input type="text" id="examTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="examDescription"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Duration (minutes)</label>
+                        <input type="number" id="examDuration" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Marks</label>
+                        <input type="number" id="examTotalMarks" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="datetime-local" id="examStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="datetime-local" id="examDueDate" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Create Exam</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Add Questions Modal -->
+    <div class="modal" id="questionsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Questions</h3>
+                <button class="close-btn" onclick="closeModal('questionsModal')">&times;</button>
+            </div>
+            <form id="questionsForm">
+                <input type="hidden" id="questionExamId">
+                <div id="questionsContainer"></div>
+                <button type="button" class="btn-small" onclick="addQuestionField()">+ Add Question</button>
+                <br><br>
+                <button type="submit" class="btn-primary">Save Questions</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Assign Exam Modal -->
+    <div class="modal" id="assignModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Assign Exam to Students</h3>
+                <button class="close-btn" onclick="closeModal('assignModal')">&times;</button>
+            </div>
+            <form id="assignForm">
+                <input type="hidden" id="assignExamId">
+                <div class="form-group">
+                    <label>Select Students</label>
+                    <div id="studentCheckboxes"></div>
+                </div>
+                <button type="submit" class="btn-primary">Assign Exam</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="admin.js"></script>
+</body>
+</html>
