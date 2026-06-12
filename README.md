@@ -39,7 +39,7 @@ spring.datasource.username=root
 spring.datasource.password=YourPassword
 ```
 
-Default password in config: `Tulasi@3806`
+Default password in config: `password`
 
 ## Quick Start
 
